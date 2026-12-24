@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <style>
+    body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; max-width: 540px; margin: 48px auto; padding: 0 20px; background: #111318; color: #e8ecf1; line-height: 1.6; }
+    .card { background: #1a1e26; border: 1px solid #2c3340; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    .hidden { display: none; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; margin: 10px 0; border-radius: 6px; border: 1px solid #3a4354; background: #111318; color: #fff; font: inherit; }
+    button { padding: 8px 14px; border: 0; border-radius: 6px; background: #5ea1ff; color: #0c1118; font: inherit; font-weight: 700; cursor: pointer; margin-right: 8px; }
+    button.ghost { background: transparent; color: #9fb0c7; border: 1px solid #3a4354; font-weight: 400; }
+    .note { color: #b9f2c7; margin-top: 10px; }
+    .hint { color: #f6d38b; font-size: 0.9em; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <!-- knew you would inspect element -->
+  <h1>decrypt_me.txt</h1>
+  <p>Three tiny locks. No trick formatting—lowercase is fine.</p>
+
+  <div class="card" id="s1">
+    <p><strong>Lock 1:</strong> KHOOR (shifted forward by 3)</p>
+    <input id="i1" placeholder="Type decoded word" />
+    <button onclick="check(1, 'hello')">Unlock</button>
+    <button class="ghost" onclick="toggle('h1')">Hint</button>
+    <p class="hint hidden" id="h1">Move each letter 3 spots back in the alphabet.</p>
+    <p class="note hidden" id="n1">Unlocked: Replace this with your first memory.</p>
+  </div>
+
+  <div class="card hidden" id="s2">
+    <p><strong>Lock 2:</strong> 16-9-26-26-1</p>
+    <input id="i2" placeholder="Type decoded word" />
+    <button onclick="check(2, 'pizza')">Unlock</button>
+    <button class="ghost" onclick="toggle('h2')">Hint</button>
+    <p class="hint hidden" id="h2">A = 1, B = 2, C = 3.</p>
+    <p class="note hidden" id="n2">Unlocked: Replace this with your second memory.</p>
+  </div>
+
+  <div class="card hidden" id="s3">
+    <p><strong>Lock 3:</strong> bG92ZQ==</p>
+    <input id="i3" placeholder="Type decoded word" />
+    <button onclick="check(3, 'love')">Unlock</button>
+    <button class="ghost" onclick="toggle('h3')">Hint</button>
+    <p class="hint hidden" id="h3">Classic Base64 string.</p>
+    <p class="note hidden" id="n3">Final note: Replace this with your letter (and a link to a photo or playlist).</p>
+  </div>
+
+  <script>
+    function toggle(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+    function check(step, expected) {
+      const val = document.getElementById('i' + step).value.trim().toLowerCase();
+      if (val !== expected) return;
+      document.getElementById('n' + step).classList.remove('hidden');
+      const next = document.getElementById('s' + (step + 1));
+      if (next) next.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
